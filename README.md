@@ -11,7 +11,7 @@ Steam で販売されている版に対応しています。
 
 | 作品 | 状態 | ダウンロード |
 |---|---|---|
-| ダークランズ（Darklands） | 公開中 | [Darklands_JP.zip](https://github.com/higesho/darklands-ja/releases/tag/darklands-v1.0) |
+| ダークランズ（Darklands） | 公開中 | [Darklands_JP.zip](https://github.com/higesho/darklands-ja/releases/tag/darklands-v1.1) |
 
 入れ方と外し方は、サイトをご覧ください。
 パッチは、ゲームのファイルを書き換えません。配布物には原作のプログラムやデータは入っていません。
@@ -20,7 +20,7 @@ Steam で販売されている版に対応しています。
 
 `src/` は、日本語化 DLL（ゲームに同梱の DOSBox に置く `winmm.dll`）のソースです。Visual Studio 2022 の `build.bat` でビルドします（`build.bat test` は確認用の版）。
 
-DLL は DOSBox の中の位置を固定値で持たず、起動時に `sigs.h` のパターンで探します。`sigs.h` は `mksig.py` が Steam 版と GOG 版の `dosbox.exe` から作ります。
+DLL は DOSBox の中の位置を固定値で持たず、起動時に `sigs.h` のパターンで探します。`sigs.h` は `mksig.py` が Steam 版・GOG 版・公式 0.74-3 の `dosbox.exe` から作ります。
 
 ## ご意見・誤訳の報告
 
