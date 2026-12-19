@@ -152,6 +152,20 @@ static DWORD WINAPI dump_thread(LPVOID p)
             wsprintfA(ob, "%s\\mem.txt", g_dir);
             if ((f = fopen(ob, "w")) != NULL) {
                 fprintf(f, "cs %05x ip %04x ds %05x ss %05x es %05x sp %04x\n", PHYS_CS, R_IP, PHYS_DS, PHYS_SS, PHYS_ES, R_SP);
+                {   const uint32_t *sv = (const uint32_t*)(uintptr_t)(A_SEGPHYS - 48); int k;
+                    fprintf(f, "segs-48..+48:");
+                    for (k = 0; k < 28; k++) fprintf(f, " %x", sv[k]);
+                    fprintf(f, "\n");
+                }
+                {   /* VGA の頁（A0）の読み書きの処理の表（版で並びが違わないかを見る） */
+                    void *h = ((void**)A_TLB_RH)[0xa0]; uint32_t *vt = h ? *(uint32_t**)h : NULL; int k;
+                    fprintf(f, "rh a0 %p vt", h);
+                    for (k = 0; vt && k < 10; k++) fprintf(f, " %08x", vt[k]);
+                    h = ((void**)A_TLB_WH)[0xa0]; vt = h ? *(uint32_t**)h : NULL;
+                    fprintf(f, "\nwh a0 %p vt", h);
+                    for (k = 0; vt && k < 10; k++) fprintf(f, " %08x", vt[k]);
+                    fprintf(f, "\n");
+                }
                 fclose(f);
             }
         }

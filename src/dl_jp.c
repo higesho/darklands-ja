@@ -135,7 +135,15 @@ static int glyph_of(uint8_t a, uint8_t b)
 /* ------------------------------------------------------------ コールバック（MGRAPHIC） */
 static uint16_t g_mg_draw, g_mg_wret, g_mg_clip_abort;   /* MGRAPHIC の中の位置（段の中の IP） */
 static uint16_t g_dx_brk, g_dx_inc;                      /* DARKLAND.EXE の折り返しの差し込み先 */
-static uint16_t seg_ds(void) { return (uint16_t)((const uint32_t*)(uintptr_t)(A_SEGPHYS - 32))[3]; }
+/* Segs.val は 0.74 / 0.74-2 では 32 ビット x 8（phys の 32 バイト前）、0.74-3 では 16 ビット x 8（16 バイト前）。
+ * 実モードでは val * 16 = phys なので、CS で見分ける */
+static uint16_t seg_ds(void)
+{
+    const uint32_t *v32 = (const uint32_t*)(uintptr_t)(A_SEGPHYS - 32);
+    const uint16_t *v16 = (const uint16_t*)(uintptr_t)(A_SEGPHYS - 16);
+    if (v32[1] < 0x10000u && v32[1] * 16u == PHYS_CS) return (uint16_t)v32[3];
+    return v16[3];
+}
 
 /* 描画ループの頭（mov ax,ss:[si]; inc si の代わり）。部品の変数は DS（部品のデータ）にある:
  *  [60C] 字の色, [60D] 地の色, [60E] 1 = 地も塗る, [618] 今の x, [621] 左の切り捨て, es:di 描く所（幅 320） */
@@ -337,6 +345,7 @@ static int pick_callbacks(void)
     }
     if (b + NCB > 0x100) { dbg("no free callback slots\n"); return 0; }
     g_cb_base = b;
+    dbg("callbacks %02x-%02x\n", b, b + NCB - 1);
     return 1;
 }
 static int install_callbacks(void)
@@ -571,16 +580,19 @@ static uint8_t *make_copy(const char *bn, uint8_t *b, uint32_t n, uint32_t *outn
     free(b);
     return NULL;
 }
-/* 写しの名前は「パッチの CRC_元の大きさ_元の名前」。コードの差し込み先（段の中の位置）は写しを作るときに決まるので、
- * 写しが既にあるときも元のファイルから型を探し直す */
+/* 写しの名前は「パッチの CRC とコールバック番号から作る値_元の大きさ_元の名前」。コードの差し込み先（段の中の位置）は
+ * 写しを作るときに決まるので、写しが既にあるときも元のファイルから型を探し直す。
+ * コールバックの番号は DOSBox の版で変わり、写しのコードに埋め込むので、名前に含めて作り分ける */
 static const char *patched_path(const char *orig_path, char *buf)
 {
     const char *bn = base_name(orig_path);
-    uint32_t n, on;
+    uint32_t n, on, key;
     uint8_t *b, *o;
+    if (!pick_callbacks()) return NULL;
+    key = g_blob_crc ^ ((uint32_t)g_cb_base * 0x9e3779b1u);
     b = read_all(orig_path, &n);
     if (!b) return NULL;
-    wsprintfA(buf, "%s\\%08X_%u_%s", g_dir, g_blob_crc, n, bn);
+    wsprintfA(buf, "%s\\%08X_%u_%s", g_dir, key, n, bn);
     if (GetFileAttributesA(buf) != INVALID_FILE_ATTRIBUTES) {
         int ok = 1;
         if (!_stricmp(bn, "MGRAPHIC.EXE")) ok = patch_mgraphic(b, n);
@@ -593,7 +605,7 @@ static const char *patched_path(const char *orig_path, char *buf)
         WIN32_FIND_DATAA fd;
         HANDLE fh;
         wsprintfA(pat, "%s\\????????_*_%s", g_dir, bn);
-        wsprintfA(cur, "%08X_", g_blob_crc);
+        wsprintfA(cur, "%08X_", key);
         fh = FindFirstFileA(pat, &fd);
         if (fh != INVALID_HANDLE_VALUE) {
             do {
@@ -700,6 +712,9 @@ static FILE *__cdecl hook_fopen(const char *name, const char *mode)
     if (!name || !g_enabled || (mode && (strchr(mode, 'w') || strchr(mode, 'a')))) return real_fopen(name, mode);
     if (g_hires) sub_start(base_name(name));
     if (!handled_name(base_name(name))) return real_fopen(name, mode);
+#ifdef DL_TEST
+    { char sk[64]; if (GetEnvironmentVariableA("DL_SKIPF", sk, sizeof sk) > 0 && strstr(sk, base_name(name))) return real_fopen(name, mode); }
+#endif
     EnterCriticalSection(&g_cs);
     pp = patched_path(name, buf);
     if (pp && !install_callbacks()) pp = NULL;

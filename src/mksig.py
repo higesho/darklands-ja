@@ -13,7 +13,11 @@ KNOWN2 = {  # GOG DOSBox 0.74-2.1（md5 2318a446）。型がこちらでも同�
     'CB_HANDLERS': 0x75b460, 'CB_ILLEGAL': 0x415e30, 'REGS': 0x75b1e0, 'SEGPHYS': 0x75b110, 'TLB': 0x75b6d0,
     'GFX_START': 0x51fee0, 'GFX_END': 0x520390, 'CLRCACHE': 0x1ef16c4, 'SRCCACHE': 0x1efb9a0, 'LUT': 0x1ef1af8,
 }
-FUNCS = {'GFX_START', 'GFX_END'}     # 関数そのもの（入口のバイト列で探す）
+KNOWN3 = {  # DOSBox 0.74-3（md5 90c338ef、公式版。GOG の新しめの作品や D-Fend Reloaded に入っている）
+    'CB_HANDLERS': 0x74d460, 'CB_ILLEGAL': 0x415e40, 'REGS': 0x74d1e0, 'SEGPHYS': 0x74d110, 'TLB': 0x74d6d0,
+    'GFX_START': 0x518790, 'GFX_END': 0x518c40, 'CLRCACHE': 0x1ee36b4, 'SRCCACHE': 0x1eed980, 'LUT': 0x1ee3ae8,
+}
+FUNCS = {'GFX_START', 'GFX_END'}     # 関数そのもの（入口のバイト列で探す。版で違うバイトは伏せる）
 
 def load(p):
     pe = pefile.PE(p, fast_load=True)
@@ -68,6 +72,9 @@ def make(text, base, name, addr, others=()):
         off = addr - base
         for L in (16, 20, 24, 32, 48, 64):
             pat = mask_bytes(text[off:off + L], None)
+            for t, b, a in others:
+                o = a - b
+                pat = [None if v is None or t[o + k] != v else v for k, v in enumerate(pat)]
             if good(pat, 0, 'func'):
                 return pat, 0, 'func'
         raise SystemExit('no unique sig for ' + name)
@@ -99,8 +106,10 @@ def main():
     sigs = []
     gog = os.environ['GOG_DOSBOX']        # GOG 版の DOSBox.exe（0.74-2.1）
     gb, gt = load(gog)
+    d3 = os.environ['DOSBOX_0743']      # DOSBox 0.74-3 の DOSBox.exe
+    b3, t3 = load(d3)
     for name, addr in KNOWN.items():
-        pat, at, kind = make(text, base, name, addr, [(gt, gb, KNOWN2[name])])
+        pat, at, kind = make(text, base, name, addr, [(gt, gb, KNOWN2[name]), (t3, b3, KNOWN3[name])])
         assert resolve(text, base, pat, at, kind) == addr
         sigs.append((name, pat, at, kind))
         print('%-12s %s len %d' % (name, kind, len(pat)))
