@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダークランズ 日本語化パッチ — ダークランズ 日本語化プロジェクト</title>
+<meta name="description" content="ダークランズ（Darklands）を日本語で遊べるようにする、非公式のファンメイドパッチ。Steam 版に対応。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ダークランズ 日本語化パッチ">
+<meta property="og:description" content="ダークランズ（Darklands）を日本語で遊べるようにする、非公式のファンメイドパッチ。Steam 版に対応。">
+<meta property="og:url" content="https://higesho.github.io/darklands-ja/">
+<meta property="og:image" content="https://higesho.github.io/darklands-ja/img/title.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
+<script src="https://higesho.github.io/ja/nav.js"></script>
+
+<main class="band">
+<section class="hero">
+<p class="sub">Darklands</p>
+<h1>ダークランズ 日本語化パッチ</h1>
+<p class="tag">Steam 版の「Darklands」を日本語で遊べるようにする、非公式のファンメイドパッチです。
+町や野で起こる出来事の文章と選択肢、メニュー、キャラクター作成、品物・聖人・錬金術の処方の名前と説明までを日本語にし、
+文字は 12 ドットの東雲フォントで表示します。オープニングとエンディングの語りには日本語の字幕を付けています。
+ゲームのフォルダにファイルを 1 つ置くだけで日本語になり、消せば英語に戻ります。</p>
+<p><a class="dl" href="https://github.com/higesho/darklands-ja/releases/tag/darklands-v1.0">ダウンロード（GitHub）</a></p>
+</section>
+
+<div class="text">
+<h2>どんなゲーム？</h2>
+<p>ダークランズは、1992年に MicroProse が発表したロールプレイングゲームです。</p>
+<p>舞台は 15 世紀の神聖ローマ帝国。実在の町々や街道、ギルドや教会、領主の城をそのままに、
+人々が信じていた聖人の加護、錬金術、魔女、竜や小人たちが「本当にあるもの」として描かれた世界です。
+4 人の冒険者の一行を組み、名声を求めて帝国じゅうを旅します。</p>
+<p>キャラクターは、生まれと、若いころから重ねてきた職業の経歴で作ります。
+旅の出来事は、絵と文章で示される場面の中から行動を選んで進み、戦いになると一行を一時停止しながら指示する、リアルタイムの戦闘になります。
+祈りで聖人の加護を願い、錬金術の薬を調合し、盗賊騎士や魔女の集会、その奥に潜む悪魔の陰謀に立ち向かいます。</p>
+</div>
+
+<h2>画面</h2>
+<div class="shots">
+  <figure><img src="img/title.jpg" alt="タイトル画面のメニュー" loading="lazy"><figcaption>タイトル</figcaption></figure>
+  <figure><img src="img/city.jpg" alt="町の大通りで行き先を選ぶ場面" loading="lazy"><figcaption>町の大通り</figcaption></figure>
+  <figure><img src="img/gate.jpg" alt="町の門で、町を出る方法を選ぶ場面" loading="lazy"><figcaption>町の門</figcaption></figure>
+  <figure><img src="img/battle.jpg" alt="町の門での衛兵との戦い" loading="lazy"><figcaption>戦闘</figcaption></figure>
+  <figure><img src="img/shop.jpg" alt="雑貨商での買い物" loading="lazy"><figcaption>雑貨商</figcaption></figure>
+  <figure><img src="img/char.jpg" alt="仲間の能力と技能の画面" loading="lazy"><figcaption>仲間の能力と技能</figcaption></figure>
+  <figure><img src="img/chargen.jpg" alt="キャラクター作成で生まれを選ぶ画面" loading="lazy"><figcaption>キャラクター作成</figcaption></figure>
+</div>
+
+<div class="text">
+<h2>入れ方</h2>
+<ol>
+<li>ダウンロードした <code>Darklands_JP.zip</code> を展開します。</li>
+<li>中の <code>winmm.dll</code> を、ゲームのフォルダの中の <code>dosbox_windows</code> フォルダ（<code>dosbox.exe</code> があるフォルダ）にコピーします。Steam のライブラリで Darklands を右クリックし、「管理」→「ローカルファイルを閲覧」を選ぶと、ゲームのフォルダが開きます。</li>
+<li>いつもどおり Steam から起動します。</li>
+</ol>
+<p>ゲームのファイルは書き換えません。日本語にしたデータは <code>%LOCALAPPDATA%\Darklands_JP</code> に作ります。</p>
+
+<h2>外し方</h2>
+<p><code>dosbox_windows</code> フォルダから <code>winmm.dll</code> を消します。英語に戻ります。
+セーブデータとキャラクターは英語版と共通です。</p>
+
+<h2>遊ぶときの注意</h2>
+<ul>
+<li>人名・地名・聖人の名前などの固有名詞は、ドイツ語などの綴りのまま英字で出します。</li>
+<li>キーの割り当ては英語版と同じです。メニューの赤い英字が、その項目のキーです。メニューの「Alt」「F6」などのキーの絵は元のままです。</li>
+<li>マニュアルの紋章を選ぶ画面が出たときは、どれを選んでも通ります。</li>
+<li>文字は、DOSBox が 2 倍以上に拡大した画面に 12 ドットで描き直しています。3 倍の拡大では、12 ドットの字の 1 点を 2x2 にして描きます。</li>
+<li>確かめたのは Steam 版（Darklands 483.07）です。パッチは DOSBox の中の必要な場所を起動のたびに探します。見つからない場合は何もせず、英語のまま起動します。</li>
+</ul>
+
+<h2>更新の記録</h2>
+<ul>
+<li>v1.0（2026-12-19）: 最初の公開。</li>
+</ul>
+
+<h2>ご意見・誤訳の報告</h2>
+<p>誤訳や不自然な訳に気づいたら、<a href="https://github.com/higesho/darklands-ja/issues">GitHub の Issues</a> で教えてください。</p>
+
+<h2>クレジット</h2>
+<ul>
+<li>このパッチの使用は自己責任でお願いします。</li>
+<li>文字の表示には、東雲フォント 12 ドット・6x12 ドット（古川泰之 / efont、パブリックドメイン）と、美咲フォント（Copyright(C) 2002-2021 Num Kadoma）の美咲ゴシック第2を使っています。</li>
+<li>配布物に原作のプログラムやデータは入っていません。</li>
+</ul>
+</div>
+</main>
+
+<footer class="foot"><div class="band">
+  <p>非公式のファン翻訳です。開発元・販売元とは関係ありません。</p>
+  <p>Darklands の権利は原作の権利者にあります。ゲームの画像・文章の権利は原作の権利者にあります。</p>
+</div></footer>
+</body>
+</html>
