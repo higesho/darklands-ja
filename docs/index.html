@@ -24,7 +24,7 @@
 町や野で起こる出来事の文章と選択肢、メニュー、キャラクター作成、品物・聖人・錬金術の処方の名前と説明までを日本語にし、
 文字は 12 ドットの東雲フォントで表示します。オープニングとエンディングの語りには日本語の字幕を付けています。
 ゲームのフォルダにファイルを 1 つ置くだけで日本語になり、消せば英語に戻ります。</p>
-<p><a class="dl" href="https://github.com/higesho/darklands-ja/releases/tag/darklands-v1.0">ダウンロード（GitHub）</a></p>
+<p><a class="dl" href="https://github.com/higesho/darklands-ja/releases/tag/darklands-v1.1">ダウンロード（GitHub）</a></p>
 </section>
 
 <div class="text">
@@ -56,10 +56,11 @@
 <li>中の <code>winmm.dll</code> を、ゲームのフォルダの中の <code>dosbox_windows</code> フォルダ（<code>dosbox.exe</code> があるフォルダ）にコピーします。Steam のライブラリで Darklands を右クリックし、「管理」→「ローカルファイルを閲覧」を選ぶと、ゲームのフォルダが開きます。</li>
 <li>いつもどおり Steam から起動します。</li>
 </ol>
+<p>GOG 版や、D-Fend Reloaded などで公式の DOSBox 0.74-3 を使って遊ぶときは、その DOSBox の <code>dosbox.exe</code> と同じフォルダに <code>winmm.dll</code> を置きます。</p>
 <p>ゲームのファイルは書き換えません。日本語にしたデータは <code>%LOCALAPPDATA%\Darklands_JP</code> に作ります。</p>
 
 <h2>外し方</h2>
-<p><code>dosbox_windows</code> フォルダから <code>winmm.dll</code> を消します。英語に戻ります。
+<p>置いた <code>winmm.dll</code> を消します。英語に戻ります。
 セーブデータとキャラクターは英語版と共通です。</p>
 
 <h2>遊ぶときの注意</h2>
@@ -68,11 +69,12 @@
 <li>キーの割り当ては英語版と同じです。メニューの赤い英字が、その項目のキーです。メニューの「Alt」「F6」などのキーの絵は元のままです。</li>
 <li>マニュアルの紋章を選ぶ画面が出たときは、どれを選んでも通ります。</li>
 <li>文字は、DOSBox が 2 倍以上に拡大した画面に 12 ドットで描き直しています。3 倍の拡大では、12 ドットの字の 1 点を 2x2 にして描きます。</li>
-<li>確かめたのは Steam 版（Darklands 483.07）です。パッチは DOSBox の中の必要な場所を起動のたびに探します。見つからない場合は何もせず、英語のまま起動します。</li>
+<li>確かめたのは Steam 版（Darklands 483.07、DOSBox 0.74 同梱）と、公式の DOSBox 0.74-3 です。GOG 版の DOSBox（0.74-2.1）でも動くように作っています。パッチは DOSBox の中の必要な場所を起動のたびに探します。見つからない場合は何もせず、英語のまま起動します。DOSBox-X、DOSBox Staging などでは動きません。</li>
 </ul>
 
 <h2>更新の記録</h2>
 <ul>
+<li>v1.1（2026-12-19）: 公式の DOSBox 0.74-3 でも日本語になるようにしました。戦闘のメニューに残っていた英語を日本語にしました。</li>
 <li>v1.0（2026-12-19）: 最初の公開。</li>
 </ul>
 
